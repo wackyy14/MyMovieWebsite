@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Top 10 Favorite Movies</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      body {
+        background: linear-gradient(to bottom right, #fff3b0, #ffb703);
+        color: #333;
+      }
+
+      header {
+        text-align: center;
+        padding: 40px 20px;
+      }
+      header h1 {
+        font-size: 40px;
+        margin-bottom: 15px;
+        color: #fb8500;
+      }
+      header p {
+        max-width: 800px;
+        margin: auto;
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      .container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        padding: 40px;
+      }
+
+      .card {
+        position: relative;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s ease, box-shadow 0.3s ease, z-index 0.3s ease;
+      }
+      .card:hover {
+        transform: scale(1.3);
+        z-index: 10;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .card img {
+        width: 100%;
+        display: block;
+        border-radius: 12px;
+      }
+
+      .trailer-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.4);
+      }
+      .trailer {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border: none;
+      }
+
+      .info {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(
+          to top,
+          rgba(255, 243, 176, 0.95),
+          transparent
+        );
+        padding: 15px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 1;
+      }
+      .card:hover .info {
+        opacity: 1;
+      }
+
+      .info h2 {
+        color: #fb8500;
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+      .info .genre {
+        font-size: 12px;
+        font-style: italic;
+        color: #555;
+        margin-bottom: 5px;
+      }
+      .info p {
+        font-size: 13px;
+        color: #333;
+        line-height: 1.4;
+        margin-bottom: 5px;
+      }
+      .watch-btn {
+        padding: 5px 10px;
+        background: #ffb703;
+        color: #333;
+        border: none;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+      }
+      .watch-btn:hover {
+        background: #fb8500;
+        color: white;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        background: #fb8500;
+        color: white;
+        margin-top: 30px;
+        font-size: 14px;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          grid-template-columns: 1fr;
+          padding: 20px;
+        }
+        .card:hover {
+          transform: scale(1.05);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>🎬 My Top 10 Favorite Movies</h1>
+      <p>
+        Hover over a movie to see its info and click "▶ Play Trailer" to hear it
+        with sound. Click "Where to Watch" to see the streaming platform.
+      </p>
+    </header>
+
+    <section class="container">
+      <!-- Movie Template -->
+      <div class="card">
+        <img
+          src="https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p7937506_p_v10_aa.jpg"
+          alt="Grown Ups"
+        />
+        <div class="trailer-container" id="grownups-trailer">
+          <button class="watch-btn" onclick="playTrailer('grownups')">
+            ▶ Play Trailer
+          </button>
+        </div>
+        <div class="info">
+          <h2>Grown Ups</h2>
+          <div class="genre">Comedy • Friendship</div>
+          <p>Childhood friends reunite for fun and laughter.</p>
+          <button class="watch-btn" onclick="watchMovie('Grown Ups')">
+            Where to Watch
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://image.tmdb.org/t/p/original/hT6ijOtjtYrnyDhN7VA2QWyGFAm.jpg"
+          alt="Grown Ups 2"
+        />
+        <div class="trailer-container" id="grownups2-trailer">
+          <button class="watch-btn" onclick="playTrailer('grownups2')">
+            ▶ Play Trailer
+          </button>
+        </div>
+        <div class="info">
+          <h2>Grown Ups 2</h2>
+          <div class="genre">Comedy • Family</div>
+          <p>Friends balance family life and hilarious adventures.</p>
+          <button class="watch-btn" onclick="watchMovie('Grown Ups 2')">
+            Where to Watch
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://m.media-amazon.com/images/M/MV5BZWFiNmRkY2MtN2ViZC00MzhhLWI0YWYtNzVlZWFmZDI3ZjE3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+          alt="Haikyu!!: The Dumpster Battle"
+        />
+        <div class="trailer-container" id="haikyu-trailer">
+          <button class="watch-btn" onclick="playTrailer('haikyu')">
+            ▶ Play Trailer
+          </button>
+        </div>
+        <div class="info">
+          <h2>Haikyu!!: The Dumpster Battle</h2>
+          <div class="genre">Anime • Sports</div>
+          <p>
+            Intense volleyball match highlighting teamwork and perseverance.
+          </p>
+          <button
+            class="watch-btn"
+            onclick="watchMovie('Haikyu!!: The Dumpster Battle')"
+          >
+            Where to Watch
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://m.media-amazon.com/images/M/MV5BNjk0M2Y4ZTUtNzA3MS00MWYwLThmYjktMmYzNzVkYzQ3NmFlXkEyXkFqcGc@._V1_.jpg"
+          alt="Coach Carter"
+        />
+        <div class="trailer-container" id="coach-trailer">
+          <button class="watch-btn" onclick="playTrailer('coach')">
+            ▶ Play Trailer
+          </button>
+        </div>
+        <div class="info">
+          <h2>Coach Carter</h2>
+          <div class="genre">Drama • Sports</div>
+          <p>
+            Motivational sports drama emphasizing discipline and responsibility.
+          </p>
+          <button class="watch-btn" onclick="watchMovie('Coach Carter')">
+            Where to Watch
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://image.tmdb.org/t/p/original/1kTm3kCWFdAn6CPIUr3SgYzYrZ.jpg"
+          alt="Surf's Up"
+        />
+        <div class="trailer-container" id="surf-trailer">
+          <button class="watch-btn" onclick="playTrailer('surf')">
+            ▶ Play Trailer
+          </button>
+        </div>
+        <div class="info">
+          <h2>Surf's Up</h2>
+          <div class="genre">Animation • Comedy</div>
+          <p>Animated story about a penguin chasing his dream of surfing.</p>
+          <button class="watch-btn" onclick="watchMovie('Surf\'s Up')">
+            Where to Watch
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://m.media-amazon.com/images/M/MV5BNTEyNmEwOWUtYzkyOC00ZTQ4LTllZmUtMjk0Y2YwOGUzYjRiXkEyXkFqcGc@._V1_.jpg"
+          alt="Spirited Away"
+        />
+        <div class="trailer-container" id="spirited-trailer">
+          <button class="watch-btn" onclick="playTrailer('spirited')">
+            ▶ Play Trailer
+          </button>
+        </div>
+        <div class="info">
+          <h2>Spirited Away</h2>
+          <div class="genre">Fantasy • Adventure</div>
+          <p>
+            Visually stunning film about courage and self-discovery in a
+            mysterious world.
+          </p>
+          <button class="watch-btn" onclick="watchMovie('Spirited Away')">
+            Where to Watch
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://i.etsystatic.com/18242346/r/il/6bb3bc/4396635220/il_fullxfull.4396635220_41aa.jpg"
+          alt="Cars"
+        />
+        <div class="trailer-container" id="cars-trailer">
+          <button class="watch-btn" onclick="playTrailer('cars')">
+            ▶ Play Trailer
+          </button>
+        </div>
+        <div class="info">
+          <h2>Cars</h2>
+          <div class="genre">Animation • Family</div>
+          <p>
+            Story about humility and friendship as Lightning McQueen learns life
+            lessons.
+          </p>
+          <button class="watch-btn" onclick="watchMovie('Cars')">
+            Where to Watch
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://m.media-amazon.com/images/M/MV5BMzYzOWI4MTYtNGJmOC00MDA5LTg4MzEtZmQ3ODgzOTNkOWU3XkEyXkFqcGc@._V1_.jpg"
+          alt="The Hows of Us"
+        />
+        <div class="trailer-container" id="hows-trailer">
+          <button class="watch-btn" onclick="playTrailer('hows')">
+            ▶ Play Trailer
+          </button>
+        </div>
+        <div class="info">
+          <h2>The Hows of Us</h2>
+          <div class="genre">Romance • Drama</div>
+          <p>
+            Realistic romantic drama about love, dreams, and struggles couples
+            face.
+          </p>
+          <button class="watch-btn" onclick="watchMovie('The Hows of Us')">
+            Where to Watch
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://images.fandango.com/ImageRenderer/820/0/redesign/static/img/default_poster.png/0/images/masterrepository/fandango/175150/shesdatingthegangster-posterart.jpg"
+          alt="She's Dating the Gangster"
+        />
+        <div class="trailer-container" id="shes-trailer">
+          <button class="watch-btn" onclick="playTrailer('shes')">
+            ▶ Play Trailer
+          </button>
+        </div>
+        <div class="info">
+          <h2>She's Dating the Gangster</h2>
+          <div class="genre">Romance • Youth</div>
+          <p>
+            Filipino romantic film mixing teenage love, heartbreak, and second
+            chances.
+          </p>
+          <button
+            class="watch-btn"
+            onclick="watchMovie('She\'s Dating the Gangster')"
+          >
+            Where to Watch
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://m.media-amazon.com/images/M/MV5BMDdmMjhiMzItNWUwMi00ZDJkLTk0MWMtYTBjZjE2MzkyMTc2XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+          alt="Four Sisters and a Wedding"
+        />
+        <div class="trailer-container" id="four-trailer">
+          <button class="watch-btn" onclick="playTrailer('four')">
+            ▶ Play Trailer
+          </button>
+        </div>
+        <div class="info">
+          <h2>Four Sisters and a Wedding</h2>
+          <div class="genre">Family • Drama</div>
+          <p>
+            Heartfelt family drama about sibling conflict, love, and
+            reconciliation.
+          </p>
+          <button
+            class="watch-btn"
+            onclick="watchMovie('Four Sisters and a Wedding')"
+          >
+            Where to Watch
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer>Designed and coded by Joaquin Lachica | © 2026</footer>
+
+    <script>
+      function playTrailer(movie) {
+        const trailerLinks = {
+          grownups: "https://www.youtube.com/embed/vgOEoDaEPAk?autoplay=1",
+          grownups2: "https://www.youtube.com/embed/Sq5CIH0duMk?autoplay=1",
+          haikyu: "https://www.youtube.com/embed/OQu2orbv_KA?autoplay=1",
+          coach: "https://www.youtube.com/embed/d_GleoanbPE?autoplay=1",
+          surf: "https://www.youtube.com/embed/RE3S022HGhQ?autoplay=1",
+          spirited: "https://www.youtube.com/embed/ByXuk9QqQkk?autoplay=1",
+          cars: "https://www.youtube.com/embed/SbXIj2T-_uk?autoplay=1",
+          hows: "https://www.youtube.com/embed/9C5w28q6JgA?autoplay=1",
+          shes: "https://www.youtube.com/embed/ydYMdUU31L8?autoplay=1",
+          four: "https://www.youtube.com/embed/frKM41BlZY8?autoplay=1",
+        };
+        const container = document.getElementById(movie + "-trailer");
+        container.innerHTML = `<iframe class="trailer" src="${trailerLinks[movie]}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      }
+
+      function watchMovie(title) {
+        const links = {
+          "Grown Ups": "Netflix",
+          "Grown Ups 2": "Amazon Prime",
+          "Haikyu!!: The Dumpster Battle": "Crunchyroll",
+          "Coach Carter": "Amazon Prime",
+          "Surf's Up": "Disney+",
+          "Spirited Away": "HBO Max",
+          Cars: "Disney+",
+          "The Hows of Us": "iWantTFC",
+          "She's Dating the Gangster": "iWantTFC",
+          "Four Sisters and a Wedding": "iWantTFC",
+        };
+        alert(
+          `${title} is available on: ${links[title] || "Not Available Online"}`
+        );
+      }
+    </script>
+  </body>
+</html>
